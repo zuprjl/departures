@@ -24,9 +24,10 @@ export function DestinationDetail({ destination, onClose, onStatusChange, onDele
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={{ opacity: 0.5 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/40"
+            className="fixed inset-0 z-40"
+            style={{ background: '#050402' }}
             onClick={onClose}
           />
 
@@ -35,27 +36,42 @@ export function DestinationDetail({ destination, onClose, onStatusChange, onDele
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'tween', ease: 'easeInOut', duration: 0.3 }}
-            className="fixed right-0 top-0 bottom-0 z-50 bg-[#080A0C] border-l border-[#1A1F24] overflow-y-auto"
-            style={{ width: 'min(380px, 100vw)' }}
+            transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: 0.38 }}
+            className="fixed right-0 top-0 bottom-0 z-50 overflow-y-auto"
+            style={{
+              width: 'min(380px, 100vw)',
+              background: '#0C0904',
+              borderLeft: '1px solid #1A1208',
+              boxShadow: '-20px 0 60px rgba(0,0,0,0.6)',
+            }}
           >
+            {/* Warm top line */}
+            <div
+              className="absolute top-0 left-0 right-0 h-px"
+              style={{ background: 'linear-gradient(to right, transparent, rgba(160,95,18,0.2), transparent)' }}
+            />
+
             {/* Header bar */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#1A1F24]">
-              <span className="font-mono text-[#2A3560] text-xs tracking-[0.25em]">FLIGHT INFORMATION</span>
+            <div className="flex items-center justify-between px-7 py-5 border-b border-[#1A1208]">
+              <span className="font-mono text-[#2A1E0A] text-xs tracking-[0.25em]">DEPARTURE DETAILS</span>
               <button
                 onClick={onClose}
-                className="font-mono text-[#2A3540] hover:text-[#6B7280] text-lg transition-colors"
+                className="font-mono text-[#2A1E0A] hover:text-[#7A6040] text-xl transition-colors leading-none"
               >
                 ×
               </button>
             </div>
 
-            <div className="px-6 py-8 space-y-0">
+            <div className="px-7 py-8 space-y-0">
               {/* Destination */}
               <Section label="DESTINATION">
                 <div
-                  className="font-mono font-bold text-[#E8DCC8]"
-                  style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', letterSpacing: '0.1em' }}
+                  className="font-mono font-bold text-[#EDE3C8]"
+                  style={{
+                    fontSize: 'clamp(1.4rem, 4vw, 2rem)',
+                    letterSpacing: '0.1em',
+                    textShadow: '0 0 40px rgba(160,95,18,0.12)',
+                  }}
                 >
                   {d.destination}
                 </div>
@@ -63,9 +79,12 @@ export function DestinationDetail({ destination, onClose, onStatusChange, onDele
 
               <Divider />
 
-              {/* Status — clickable cycle */}
+              {/* Status */}
               <Section label="STATUS">
-                <div className="font-mono font-bold" style={{ color: STATUS_CONFIG[d.status].color, fontSize: '1.1rem', letterSpacing: '0.1em' }}>
+                <div
+                  className="font-mono font-bold tracking-[0.1em]"
+                  style={{ color: STATUS_CONFIG[d.status].color, fontSize: '1.05rem' }}
+                >
                   {d.status}
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -73,10 +92,10 @@ export function DestinationDetail({ destination, onClose, onStatusChange, onDele
                     <button
                       key={s}
                       onClick={() => onStatusChange(d.id, s)}
-                      className="font-mono text-xs px-2.5 py-1 border transition-all"
+                      className="font-mono text-xs px-2.5 py-1 transition-all"
                       style={{
-                        borderColor: d.status === s ? STATUS_CONFIG[s].color : '#1E2530',
-                        color: d.status === s ? STATUS_CONFIG[s].color : '#3A4556',
+                        border: `1px solid ${d.status === s ? STATUS_CONFIG[s].color : '#1A1208'}`,
+                        color: d.status === s ? STATUS_CONFIG[s].color : '#3A2810',
                         background: d.status === s ? `${STATUS_CONFIG[s].color}12` : 'transparent',
                       }}
                     >
@@ -89,8 +108,11 @@ export function DestinationDetail({ destination, onClose, onStatusChange, onDele
               {d.note && (
                 <>
                   <Divider />
-                  <Section label="NOTE">
-                    <p className="font-mono italic text-[#C8BFAE] text-sm leading-relaxed" style={{ letterSpacing: '0.03em' }}>
+                  <Section label="TRAVEL NOTE">
+                    <p
+                      className="font-mono italic text-[#BFB090] text-sm leading-relaxed"
+                      style={{ letterSpacing: '0.04em' }}
+                    >
                       {d.note}
                     </p>
                   </Section>
@@ -100,44 +122,44 @@ export function DestinationDetail({ destination, onClose, onStatusChange, onDele
               <Divider />
 
               <Section label="DATE ADDED">
-                <span className="font-mono text-[#6B7280] text-sm tracking-wider">{formatDate(d.dateAdded)}</span>
+                <span className="font-mono text-[#5A4530] text-sm tracking-wider">{formatDate(d.dateAdded)}</span>
               </Section>
 
               <Divider />
 
-              <div className="flex gap-6">
+              <div className="flex gap-8">
                 <Section label="GATE">
-                  <span className="font-mono text-[#E8DCC8] text-lg tracking-widest">{d.gate}</span>
+                  <span className="font-mono text-[#EDE3C8] text-xl tracking-widest">{d.gate}</span>
                 </Section>
                 <Section label="FLIGHT">
-                  <span className="font-mono text-[#E8DCC8] text-lg tracking-widest">{d.flightCode}</span>
+                  <span className="font-mono text-[#EDE3C8] text-xl tracking-widest">{d.flightCode}</span>
                 </Section>
               </div>
 
               <Divider />
 
-              {/* Delete */}
-              <div className="pt-2">
+              {/* Remove */}
+              <div className="pt-3">
                 {!confirmDelete ? (
                   <button
                     onClick={() => setConfirmDelete(true)}
-                    className="font-mono text-xs text-[#5A2A2A] hover:text-[#8B3A3A] tracking-widest transition-colors"
+                    className="font-mono text-xs text-[#4A2020] hover:text-[#7A3030] tracking-[0.2em] transition-colors"
                   >
                     REMOVE FROM BOARD
                   </button>
                 ) : (
                   <div className="space-y-3">
-                    <div className="font-mono text-[#8B3A3A] text-xs tracking-widest">CONFIRM REMOVAL?</div>
+                    <div className="font-mono text-[#7A3030] text-xs tracking-[0.2em]">CONFIRM REMOVAL?</div>
                     <div className="flex gap-3">
                       <button
                         onClick={() => { onDelete(d.id); setConfirmDelete(false) }}
-                        className="font-mono text-xs text-[#8B3A3A] border border-[#8B3A3A]/40 px-4 py-2 tracking-widest hover:bg-[#8B3A3A]/10 transition-colors"
+                        className="font-mono text-xs text-[#7A3030] border border-[#7A3030]/30 px-4 py-2 tracking-[0.15em] hover:bg-[#7A3030]/08 transition-colors"
                       >
                         REMOVE
                       </button>
                       <button
                         onClick={() => setConfirmDelete(false)}
-                        className="font-mono text-xs text-[#3A4556] border border-[#1E2530] px-4 py-2 tracking-widest hover:border-[#2A3540] transition-colors"
+                        className="font-mono text-xs text-[#3A2810] border border-[#1A1208] px-4 py-2 tracking-[0.15em] hover:border-[#2A1E0A] transition-colors"
                       >
                         KEEP
                       </button>
@@ -155,13 +177,13 @@ export function DestinationDetail({ destination, onClose, onStatusChange, onDele
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="py-5">
-      <div className="font-mono text-[#2A3560] text-xs tracking-[0.25em] mb-2">{label}</div>
+    <div className="py-6">
+      <div className="font-mono text-[#2A1E0A] text-xs tracking-[0.28em] mb-2.5">{label}</div>
       {children}
     </div>
   )
 }
 
 function Divider() {
-  return <div className="border-t border-[#141820]" />
+  return <div style={{ borderTop: '1px solid #120E07' }} />
 }
